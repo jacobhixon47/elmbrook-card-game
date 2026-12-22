@@ -7,7 +7,7 @@ import {
   skyTime, payout, TAILOR_POTENCY, tailorCards, todaysWeather, WEEKS, BLOSSOM_ORACLE_PRICE, cheapestPotion, CIDER_PRESS, commonCards, FIREFLY_GAMES,
   HARVEST_AUCTION, FRIENDSHIP, friendLevelOf, friendshipOf, hearthOffers, isRegular, HOLLY_CROWN, YULE_LOG, NECTAR_TRADER, pressable, SEED_SWAPPER,
   type Action, type CardInstance, type GameEvent, type Gift, type Offer, type Order, type Potion, type RunState, type Season, type SkyTime, type StallState,
-  type NameTakerDeal, type StockItem, type Weather, migrateProfile, storyDue, storyKey, recordRun, type RunOutcome, almanacUnlocks, boonOf, runStartChoice, cauldronOf, LOOP_ALMANAC, MAX_YEAR, reputationMult, yearModifiers,
+  type NameTakerDeal, type StockItem, type Weather, migrateProfile, storyDue, storyKey, recordRun, type RunOutcome, runStartChoice, cauldronOf, LOOP_ALMANAC, MAX_YEAR, reputationMult, yearModifiers,
   endlessWeeks, runWeek, marketMoon, mutationName, MUTATIONS,
 } from '../core';
 import { targetsOf } from '../core/effects';
@@ -33,7 +33,7 @@ import { pixelText } from '../view/text';
 import { Tooltip } from '../view/tooltip';
 import type { CardExtras } from '../view/inspect';
 import { SKIP_BUTTON, TIPS, TUTORIAL_SEED, TutorialProgress, type Tip } from '../view/tutorial';
-import { loadProfile, lockMutationNow, recordFinishedRun, saveProfile } from '../profile';
+import { loadProfile, recordFinishedRun, saveProfile, setOutKit, type SetOutKit } from '../profile';
 import { clearRun, saveRun } from '../save';
 import { button, panel } from '../view/ui';
 import { activityLines, logFor, record, resetLog, type LogEntry } from '../view/activity';
@@ -2313,7 +2313,7 @@ export class Run extends Phaser.Scene {
    * What the profile brings to a new run: cottage perks, and what the Almanac added to the pools.
    * Neither in the tutorial, which plays a fixed deal, or in fixtures.
    */
-  private fromProfile(fixture: boolean, endless = false): { perks?: string[]; unlocks?: string[]; year?: number; boon?: string; friendship?: Record<string, number>; keepsakes?: string[]; endless?: boolean; mutations?: string[] } {
+  private fromProfile(fixture: boolean, endless = false): SetOutKit {
     const mode = endless ? { endless: true } : {};
     // A fixture's own profile can bring Friendship from earlier runs (the Townsfolk page) and keepsakes.
     if (fixture) {
@@ -2322,21 +2322,7 @@ export class Run extends Phaser.Scene {
       return { ...mode, ...(p && Object.keys(p.friendship).length ? { friendship: p.friendship } : {}), ...(keepsakes.length ? { keepsakes } : {}) };
     }
     if (this.tutorial) return {};
-    // Setting out fixes this Year's mutations (GDD §13), chosen or not.
-    const p = lockMutationNow();
-    const unlocks = almanacUnlocks(p.almanac);
-    // Endless brings everything the profile has ever opened, but plays Year 1 without a boon or mutations (GDD §13).
-    const mutations = endless ? [] : (p.mutations[p.year - 1] ?? []);
-    return {
-      ...mode,
-      ...(mutations.length ? { mutations } : {}),
-      ...(p.perks.length ? { perks: p.perks } : {}),
-      ...(unlocks.length ? { unlocks } : {}),
-      ...(p.year > 1 && !endless ? { year: p.year } : {}),
-      ...(boonOf(p) && !endless ? { boon: boonOf(p)! } : {}),
-      ...(Object.keys(p.friendship).length ? { friendship: p.friendship } : {}),
-      ...(runKeepsakes(p).length ? { keepsakes: runKeepsakes(p) } : {}),
-    };
+    return setOutKit(endless);
   }
 
   /** What the run that just ended changed in the profile. A fixture shows it against its own `profile`. */

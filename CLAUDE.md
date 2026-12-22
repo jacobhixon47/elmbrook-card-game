@@ -20,6 +20,7 @@ Read before working: `docs/gdd.md` (what to build), `docs/tech.md` (how), `docs/
 - `pnpm build:single`: the whole game in one file, `dist-single/elmbrook.html`, that plays when opened from disk in a browser (no installer, so no unsigned-app warning); the Desktop workflow uploads it as `elmbrook-browser`
 - `pnpm balance [--quick] [--systems]`: the balance check (`docs/balance-check.md`): every player type in Year 1 and over whole saves, compared with the targets
 - Dev overlay: press backtick in the game for seed, state, +gold, jump to day, action-log export, and skipping or resetting the tutorial
+- Dev terminal: press `~` (Shift+backtick) for demo commands: `market`, `finale`, `season winter`, `unlock all`, `free`, `restore` (puts the save back); `help` lists the rest
 
 Dev URL params: `?fixture=<name>`, `?seed=<s>`, `?noanim=1`, `?renderer=canvas`, `?backdrops=code` (code-drawn backdrops instead of painted ones), `?season=winter`, `?time=night` and `?weather=snow` (preview the shop window). A first run plays the tutorial; `?tutorial=0` skips it, `?tutorial=1` forces it, and any `?seed=` or fixture skips it unless the fixture sets `ui.tutorial` to a tip id.
 
