@@ -4,7 +4,8 @@ import { PALETTE } from '../art/palette';
 import { loadProfile, saveProfile } from '../profile';
 import { store } from '../store';
 
-// Dev overlay (backtick): seed, a state inspector, add gold, jump to any day, export the action log.
+// Dev overlay (backtick): seed, a state inspector, add gold, jump to any day, export the action log,
+// and a button for the terminal (terminal.ts).
 // Plain DOM on top of the canvas so it never touches game rendering.
 
 const CSS = `
@@ -42,7 +43,7 @@ function summary(s: RunState): string {
     <div>orders</div><ul>${orders || '<li class="dim">none</li>'}</ul>`;
 }
 
-export function installOverlay(game: Phaser.Game, openAtStart = false): void {
+export function installOverlay(game: Phaser.Game, terminal: { toggle(): void }, openAtStart = false): void {
   const style = document.createElement('style');
   style.textContent = CSS;
   document.head.appendChild(style);
@@ -56,6 +57,7 @@ export function installOverlay(game: Phaser.Game, openAtStart = false): void {
   const days = Array.from({ length: NIGHT_SHIFT_DAY }, (_, i) => `<option value="${i + 1}">${i + 1 === NIGHT_SHIFT_DAY ? 'night' : i + 1}</option>`).join('');
   root.innerHTML = `
     <h2>Elmbrook dev · \` to close</h2>
+    <div class="row"><button id="eo-terminal">terminal (~)</button><span class="dim">skip ahead, unlock all, free mode</span></div>
     <div id="eo-summary"></div>
     <div class="row"><button data-gold="10">+10 gold</button><button data-gold="100">+100 gold</button></div>
     <div class="row">jump to week <select id="eo-week">${weeks}</select> day <select id="eo-day">${days}</select><button id="eo-jump">go</button></div>
@@ -82,6 +84,7 @@ export function installOverlay(game: Phaser.Game, openAtStart = false): void {
 
   root.addEventListener('click', (e) => {
     const el = e.target as HTMLElement;
+    if (el.id === 'eo-terminal') return terminal.toggle();
     if (el.id === 'eo-tut-skip' || el.id === 'eo-tut-reset') {
       saveProfile({ tutorialDone: el.id === 'eo-tut-skip' });
       $('#eo-note').textContent = el.id === 'eo-tut-skip' ? 'tutorial skipped' : 'tutorial starts with your next new run';

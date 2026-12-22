@@ -4,6 +4,7 @@ import digitsUrl from '@fontsource/vt323/files/vt323-latin-400-normal.woff2?url'
 import Phaser from 'phaser';
 import { installHook } from './debug/hook';
 import { installOverlay } from './debug/overlay';
+import { installTerminal } from './debug/terminal';
 import { loadFixture, params } from './debug/params';
 import { ArtSheet } from './scenes/ArtSheet';
 import { Boot } from './scenes/Boot';
@@ -53,7 +54,7 @@ async function start() {
     }
   });
   installHook(game);
-  installOverlay(game, loadFixture()?.overlay === true);
+  installOverlay(game, installTerminal(game, loadFixture()?.terminal), loadFixture()?.overlay === true);
 }
 
 void start();

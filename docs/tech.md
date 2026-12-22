@@ -72,6 +72,7 @@ Built in M0 and kept working forever.
 - **Rejected actions:** an action that breaks a rule returns the old state and one `rejected` event with a reason, so the UI can explain it and the sim can count it (the greedy bot should never trigger one).
 - **`pnpm test:coverage`** runs the tests with coverage on `src/core`; CI fails under 90% lines.
 - **Dev overlay** (backtick key): current seed, state inspector, buttons to add gold, draw specific cards, jump to any day.
+- **Dev terminal** (`~`, Shift+backtick, or the overlay's button): typed commands for demos, chained with `;`. Skip to a day, the Night Shift, the finale or straight into the Night Market (with real actions, passing every pick); start a run in any season; `unlock seasons`, `unlock all`, `free` (everything open, every perk owned, 9999g), `year <n>`; give cards, relics, potions. The first command that changes the save keeps a copy and `restore` puts it back. Commands are `src/debug/commands.ts` (pure, tested against a fake host); the DOM is `src/debug/terminal.ts`. It ships in every build, like the overlay.
 - **Action log export**: any run can be saved as `{seed, actions[]}` (dev overlay button, or `window.__elmbrook.getLog()`) and replayed with `pnpm sim --replay <file>` or `replay(actions)` in tests. Bug reports = a replay file.
 
 ## Rendering

@@ -31,6 +31,8 @@ export type Fixture = {
   today?: string;
   /** Open the dev overlay (backtick) at start. */
   overlay?: boolean;
+  /** Open the dev terminal (~) at start, showing what this line printed: one that leaves the game alone, such as `help`. */
+  terminal?: string;
   /** Steps replayed after the run starts, to reach a UI state (see fixture-steps.ts). */
   steps?: FixtureStep[];
   /** Run scene UI state: an open order dialogue, or hand positions picked for a Discard. */

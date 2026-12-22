@@ -2,7 +2,7 @@
 // The rules for it, versions and migrations included, are in core/meta.ts; this is the storage,
 // which may be missing or blocked (a private window): then nothing persists and nothing breaks.
 
-import { buyPerk, chooseYear, lockMutation, migrateProfile, pickBoon, recordRun, toggleMutation, type MutationId, type Profile, type RunOutcome, type RunState } from './core';
+import { almanacUnlocks, boonOf, buyPerk, chooseYear, lockMutation, migrateProfile, pickBoon, recordRun, runKeepsakes, toggleMutation, type Action, type MutationId, type Profile, type RunOutcome, type RunState } from './core';
 
 const KEY = 'elmbrook.profile';
 
@@ -61,4 +61,30 @@ export function lockMutationNow(): Profile {
 /** Choose this Year's boon at the cottage. */
 export function pickBoonNow(id: string): Profile {
   return store(pickBoon(loadProfile(), id));
+}
+
+/** What a new run brings from the profile: what `startRun` takes besides the seed, witch and season. */
+export type SetOutKit = Omit<Extract<Action, { type: 'startRun' }>, 'type' | 'seed' | 'witch' | 'season' | 'cauldron'>;
+
+/**
+ * What the profile brings to a new run: cottage perks, what the Almanac added to the pools, the
+ * Year with its boon and mutations, Friendship and keepsakes. Setting out locks this Year's mutations.
+ */
+export function setOutKit(endless = false): SetOutKit {
+  const mode = endless ? { endless: true } : {};
+  // Setting out fixes this Year's mutations (GDD §13), chosen or not.
+  const p = lockMutationNow();
+  const unlocks = almanacUnlocks(p.almanac);
+  // Endless brings everything the profile has ever opened, but plays Year 1 without a boon or mutations (GDD §13).
+  const mutations = endless ? [] : (p.mutations[p.year - 1] ?? []);
+  return {
+    ...mode,
+    ...(mutations.length ? { mutations } : {}),
+    ...(p.perks.length ? { perks: p.perks } : {}),
+    ...(unlocks.length ? { unlocks } : {}),
+    ...(p.year > 1 && !endless ? { year: p.year } : {}),
+    ...(boonOf(p) && !endless ? { boon: boonOf(p)! } : {}),
+    ...(Object.keys(p.friendship).length ? { friendship: p.friendship } : {}),
+    ...(runKeepsakes(p).length ? { keepsakes: runKeepsakes(p) } : {}),
+  };
 }
