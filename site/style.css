@@ -151,6 +151,17 @@ p {
   background: #f7d06a;
 }
 
+/* Until there is a Steam page to link to, the call to action is a label, not a button. */
+.btn-static,
+.btn-static:hover {
+  cursor: default;
+  background: var(--lantern);
+}
+
+.btn-static:active {
+  transform: none;
+}
+
 /* Screenshots sit in a panel like the game's own windows. */
 .frame {
   --cut: 6px;
@@ -220,6 +231,7 @@ p {
 
 .bar-link {
   color: var(--parchment);
+  font-size: 1rem;
 }
 
 .hero-copy {

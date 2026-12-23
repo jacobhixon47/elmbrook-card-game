@@ -15,7 +15,7 @@ Jump straight to a screen: `?fixture=hand`, `?fixture=art`, or start a seeded ru
 
 ## The website
 
-`site/` is the game's marketing page. `pnpm site` builds it into `dist-site/`: it screenshots fixtures for its pictures, rasterizes the townsfolk portraits from the sprite code, and puts the playable game at `play/`. `pnpm site:dev` serves the page with hot reload once `pnpm site` has made the images. The **Site** workflow (Actions tab) publishes it to GitHub Pages.
+`site/` is the game's marketing page. `pnpm site` builds it into `dist-site/`: it screenshots fixtures for its pictures, rasterizes the townsfolk portraits from the sprite code. `pnpm site:dev` serves the page with hot reload once `pnpm site` has made the images. The **Site** workflow (Actions tab) publishes it to GitHub Pages.
 
 ## Docs
 

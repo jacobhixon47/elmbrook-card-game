@@ -1,6 +1,6 @@
 name: Site
-# The marketing site (`pnpm site`): the page, screenshots taken fresh from the fixtures, and the
-# game itself at play/, published to GitHub Pages. Run it from the Actions tab when the game has
+# The marketing site (`pnpm site`): the page, and screenshots taken fresh from the fixtures,
+# published to GitHub Pages. Run it from the Actions tab when the game has
 # changed enough to be worth showing. Pages must be set to "GitHub Actions" in the repo settings.
 on:
   workflow_dispatch:

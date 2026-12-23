@@ -1,7 +1,6 @@
 // `pnpm site`: builds the marketing website into `dist-site/`, ready for GitHub Pages.
-//   pnpm site               screenshots, art, the page, and the game itself at play/
+//   pnpm site               screenshots, art and the page
 //   pnpm site --no-shots    reuse the screenshots already in site/public/shots
-//   pnpm site --no-play     leave the playable build out (faster while working on the page)
 //   pnpm site:dev           the page with hot reload (run `pnpm site` once first for the images)
 //
 // No images are committed for the site. Screenshots come from fixtures, the way `pnpm snap` takes
@@ -99,5 +98,4 @@ await art();
 const vite = (...a: string[]) => execFileSync('pnpm', ['exec', 'vite', ...a], { stdio: 'inherit' });
 rmSync(OUT, { recursive: true, force: true });
 vite('build', 'site', '--base=./', '--outDir', `../${OUT}`, '--emptyOutDir');
-if (!args.includes('--no-play')) vite('build', '--base=./', '--outDir', `${OUT}/play`);
 console.log(`✓ ${OUT}/ (open ${OUT}/index.html through a server, e.g. pnpm exec vite preview --outDir ${OUT})`);
