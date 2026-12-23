@@ -10,6 +10,8 @@
     "cottage": "tsx scripts/view.ts cottage",
     "build": "tsc --noEmit && vite build",
     "build:single": "tsc --noEmit && tsx scripts/single-file.ts",
+    "site": "tsx scripts/site.ts",
+    "site:dev": "vite site",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -39,6 +41,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource/alegreya": "^5.3.1",
     "@tauri-apps/cli": "2.5.0",
     "@types/node": "^26.6.4",
     "@types/pngjs": "^6.0.5",

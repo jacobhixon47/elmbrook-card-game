@@ -5,3 +5,5 @@ dist-single
 *.log
 .DS_Store
 .sim
+dist-site
+site/public

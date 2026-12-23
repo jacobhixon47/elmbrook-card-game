@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elmbrook: Night Market, a cozy potion-brewing deckbuilder</title>
+    <meta name="description" content="Run a potion stall in Elmbrook for one lunar month. Brew ingredient cards into potions for the townsfolk, pay the rent every week, and keep the stall open through the Night Market on moon nights." />
+    <meta name="theme-color" content="#171227" />
+    <meta property="og:title" content="Elmbrook: Night Market" />
+    <meta property="og:description" content="A cozy roguelike deckbuilder about brewing potions by lamplight and paying the rent by the full moon." />
+    <meta property="og:image" content="art/share.png" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="art/icon.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#month">Skip to the game</a>
+
+    <header class="hero">
+      <img class="hero-art" src="art/title.png" alt="" width="640" height="360" />
+      <canvas class="fireflies" aria-hidden="true"></canvas>
+      <nav class="bar" aria-label="Site">
+        <a class="brand" href="#top"><img src="art/icon.png" alt="" width="32" height="32" />Elmbrook</a>
+        <a class="bar-link" href="play/index.html">Play in your browser</a>
+      </nav>
+      <div class="hero-copy" id="top">
+        <h1><span class="logo">Elmbrook</span><span class="logo-sub">Night Market</span></h1>
+        <p class="lede">Run a little potion stall for one lunar month. Brew for the townsfolk by lamplight, pay the rent every week, and keep the doors open when the Night Market comes to town.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="play/index.html">Play in your browser</a>
+          <a class="btn" href="#day">See how a day goes</a>
+        </div>
+        <p class="fine">A roguelike deckbuilder. Free to play, no install, saves in your browser.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="month" id="month" aria-labelledby="month-h">
+        <div class="wrap">
+          <h2 id="month-h">One moon, four rents</h2>
+          <p class="intro">You've inherited a run-down stall in Elmbrook. A run lasts a single moon. Each week is four days of orders and one long Night Shift, and the Guild collects the rent at the end of it.</p>
+          <ol class="weeks">
+            <li><canvas class="moon" data-phase="0.25" width="16" height="16" aria-hidden="true"></canvas><b>Week 1</b><span>First quarter</span><em>20 gold</em></li>
+            <li><canvas class="moon" data-phase="0.5" width="16" height="16" aria-hidden="true"></canvas><b>Week 2</b><span>Full moon, every stall is out</span><em>55 gold</em></li>
+            <li><canvas class="moon" data-phase="0.75" width="16" height="16" aria-hidden="true"></canvas><b>Week 3</b><span>Last quarter</span><em>126 gold</em></li>
+            <li><canvas class="moon" data-phase="1" width="16" height="16" aria-hidden="true"></canvas><b>Week 4</b><span>New moon, and the Moonless Patron</span><em>239 gold</em></li>
+          </ol>
+          <p class="aside">Spring rents. Miss one and the Guild takes back the stall; fill the Moonless Patron's three orders on the last night and the month is yours.</p>
+        </div>
+      </section>
+
+      <section class="day" id="day" aria-labelledby="day-h">
+        <div class="wrap split">
+          <div class="day-copy">
+            <h2 id="day-h">A day at the stall</h2>
+            <p>Your deck is your satchel of ingredients. Every card has a Potency and an essence or two, and the right essences together make a recipe. Each day you get four brews and three discards to fill everyone's orders.</p>
+            <div class="phases" role="tablist" aria-label="Phases of a day">
+              <button role="tab" id="t-orders" aria-controls="p-day" aria-selected="true" data-shot="day-orders" data-alt="The Order Board in autumn: Marlowe Vance, Bea Thornwick and the Tithe Collector waiting with orders." data-text="Townsfolk pin their orders to the board in the golden late afternoon: what they want, how good it has to be, and what they'll pay.">Orders</button>
+              <button role="tab" id="t-brew" aria-controls="p-day" aria-selected="false" data-shot="day-brew" data-alt="Brewing at sunset: Elmroot and Creekwater in the cauldron make a Healing Draught that scores 56, Superb." data-text="At sunset you draw a hand and drop ingredients into the cauldron. Potency times Harmony sets the quality, from Fine up to Legendary, and familiars on the shelf bend the numbers.">Brew</button>
+              <button role="tab" id="t-twilight" aria-controls="p-day" aria-selected="false" data-shot="day-twilight" data-alt="Wychwood Forage at twilight: five wild ingredient cards to choose two from." data-text="When the shop shuts you add a card to your deck, then run one errand: forage the Wychwood, wade the creek, call on the Guild.">Twilight</button>
+              <button role="tab" id="t-market" aria-controls="p-day" aria-selected="false" data-shot="day-market" data-alt="The Lantern Seller's stall at the spring Night Market, selling lunar ingredients and omens." data-text="On the fifth night the shop stays open late for stranger customers, and afterwards the Night Market sets up in the square.">Night Market</button>
+            </div>
+            <p class="phase-text" aria-live="polite">Townsfolk pin their orders to the board in the golden late afternoon: what they want, how good it has to be, and what they'll pay.</p>
+          </div>
+          <figure class="frame" id="p-day" role="tabpanel" aria-labelledby="t-orders">
+            <img src="shots/day-orders.webp" alt="The Order Board in autumn: Marlowe Vance, Bea Thornwick and the Tithe Collector waiting with orders." width="1280" height="720" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="folk" aria-labelledby="folk-h">
+        <div class="wrap">
+          <h2 id="folk-h">The town remembers you</h2>
+          <p class="intro">Elmbrook's regulars come back run after run. Fill their orders and they open up: Friendship never resets, and it brings stories, favourite orders, and a gift by the Solstice Fire at the end of the Year.</p>
+          <ul class="faces">
+            <li><img src="art/bea-thornwick.png" alt="" width="32" height="32" /><b>Bea Thornwick</b><span>The baker, frantic and kind.</span></li>
+            <li><img src="art/old-tobin.png" alt="" width="32" height="32" /><b>Old Tobin</b><span>Retired miner with aches.</span></li>
+            <li><img src="art/pip-and-quill.png" alt="" width="32" height="32" /><b>Pip &amp; Quill</b><span>Twin kids, up to mischief.</span></li>
+            <li><img src="art/sister-alder.png" alt="" width="32" height="32" /><b>Sister Alder</b><span>Keeper of the shrine.</span></li>
+            <li><img src="art/marlowe-vance.png" alt="" width="32" height="32" /><b>Marlowe Vance</b><span>Travelling merchant who haggles.</span></li>
+            <li><img src="art/the-gardener.png" alt="" width="32" height="32" /><b>The Gardener</b><span>Nobody's sure who they are.</span></li>
+          </ul>
+          <div class="split story">
+            <figure class="frame">
+              <img src="shots/story.webp" alt="A story scene with Old Tobin: he asks, once the shop is empty, about the cough that keeps him up." width="1280" height="720" loading="lazy" />
+            </figure>
+            <div>
+              <p class="quote">“He pays exactly, counts it twice, and thanks you as if you'd done him a much bigger favour.”</p>
+              <p>After dark the customers change. The Lantern Witch pays in lunar ingredients, the Wisp Courier carries letters for the not-quite-living, and the Moth Duchess, aristocrat of the lamplight, pays half again in gold.</p>
+              <ul class="faces faces-night">
+                <li><img src="art/lantern-witch.png" alt="" width="32" height="32" /><b>The Lantern Witch</b></li>
+                <li><img src="art/wisp-courier.png" alt="" width="32" height="32" /><b>The Wisp Courier</b></li>
+                <li><img src="art/moth-duchess.png" alt="" width="32" height="32" /><b>The Moth Duchess</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="market" aria-labelledby="market-h">
+        <figure class="market-art">
+          <img src="shots/market-spring.webp" alt="The Night Market square at the full moon in spring: eight lantern-lit stalls round a moon fountain, framed by cherry blossom." width="1000" height="540" loading="lazy" />
+        </figure>
+        <div class="wrap">
+          <div class="market-copy">
+            <h2 id="market-h">The Night Market</h2>
+            <p>After every Night Shift the square fills with stalls, and not all of them want coin. Walk the square between the lanterns before the rent is due. The Moth Broker buys memories, the Hollow Tailor sews two cards into one, and the Name-Taker will hand you a relic for a curse.</p>
+            <p>A quarter moon opens three stalls. The full moon opens every one, and the new moon brings the black market.</p>
+          </div>
+          <div class="stalls">
+            <figure>
+              <div class="frame"><img src="shots/stall-fortune.webp" alt="The Fortune Tent: two tarot cards drawn, The Sun and The Magician." width="1280" height="720" loading="lazy" /></div>
+              <figcaption><b>The Fortune Tent.</b> Draw a tarot for a boon now, or a twist on next week's orders.</figcaption>
+            </figure>
+            <figure>
+              <div class="frame"><img src="shots/stall-hearth.webp" alt="The Hearth Trader by the fire in a snowy square, offering two rare cards." width="1280" height="720" loading="lazy" /></div>
+              <figcaption><b>The Hearth Trader.</b> Keeps the fire lit every winter night, and trades on the name of a friend.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="seasons" aria-labelledby="seasons-h">
+        <div class="wrap split">
+          <div>
+            <h2 id="seasons-h">Four seasons, one Year</h2>
+            <p>Every run is one moon in one season. Win it and the next season opens; clear Winter and you've had your first Year in Elmbrook. Each season brings its own ingredients, visitors and stalls, and the rent climbs faster than the pay.</p>
+            <div class="season-tabs" role="tablist" aria-label="Seasons">
+              <button role="tab" id="s-spring" aria-controls="p-season" aria-selected="true" data-shot="market-spring" data-alt="The spring square in cherry blossom." data-text="Fresh herbs and flowers, gentle rent, and rain on the window. Where every Year begins.">Spring</button>
+              <button role="tab" id="s-summer" aria-controls="p-season" aria-selected="false" data-shot="market-summer" data-alt="The summer square under deep green trees, with fireflies." data-text="Long days give you an extra brew, and the nights are short. Fruit, honey, fireflies. Rent ×1.15, orders pay ×1.2.">Summer</button>
+              <button role="tab" id="s-autumn" aria-controls="p-season" aria-selected="false" data-shot="market-autumn" data-alt="The Harvest Fair in the autumn square, red leaves and bunting between the stalls." data-text="Roots, mushrooms and the Harvest Fair. Patrons want more and tip better. Rent ×1.32, orders pay ×1.23.">Autumn</button>
+              <button role="tab" id="s-winter" aria-controls="p-season" aria-selected="false" data-shot="market-winter" data-alt="The winter square in snow, with string lights and the Solstice Fire in the middle." data-text="The longest nights. Snow can bury the market, the Hearth Trader keeps a fire lit, and the town keeps watch by the Solstice Fire. Rent ×1.48, orders pay ×1.35.">Winter</button>
+            </div>
+            <p class="season-text" aria-live="polite">Fresh herbs and flowers, gentle rent, and rain on the window. Where every Year begins.</p>
+          </div>
+          <figure class="frame" id="p-season" role="tabpanel" aria-labelledby="s-spring">
+            <img src="shots/market-spring.webp" alt="The spring square in cherry blossom." width="1000" height="540" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="cottage" aria-labelledby="cottage-h">
+        <div class="wrap">
+          <figure class="frame wide">
+            <img src="shots/cottage.webp" alt="The witch's cottage in autumn: a fire in the hearth, pumpkins on the floor, a cat asleep on the rug." width="1280" height="660" loading="lazy" />
+          </figure>
+          <div class="cottage-copy">
+            <h2 id="cottage-h">Come home between runs</h2>
+            <p>Every run, won or lost, earns Reputation. Spend it at your cottage on small perks, read what you've met in the Codex, tick off the Almanac, and pick your witch, your cauldron and a keepsake for the next moon. The house dresses for whichever season you're about to walk out into.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="close" aria-labelledby="close-h">
+        <div class="wrap">
+          <img class="patron" src="art/moonless-patron.png" alt="" width="32" height="32" />
+          <h2 id="close-h">The new moon is coming</h2>
+          <p>Someone waits at the counter on the last night. Nobody sees a face.</p>
+          <a class="btn btn-gold" href="play/index.html">Play in your browser</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>Elmbrook: Night Market is in development. Everything on this page is the game as it is today, captured straight from its own screens.</p>
+        <p><a href="https://github.com/jacobhixon47/elmbrook-card-game">Source on GitHub</a></p>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
