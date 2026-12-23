@@ -81,7 +81,7 @@ function fireflies() {
     // Over the long grass round the jar and the near edge of the lake, in the painting's pixels,
     // clear of the headline and buttons on the right.
     return {
-      x: Math.random() * 390,
+      x: Math.random() * 330,
       y: 225 + Math.random() * 125,
       vx: (Math.random() - 0.3) * 0.12,
       vy: -0.04 - Math.random() * 0.1,
